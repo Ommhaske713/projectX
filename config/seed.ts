@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
+import 'dotenv/config';
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const uri = process.env.MONGODB_URI
 
@@ -13,7 +17,7 @@ async function seedDatabase() {
     const files = ['ayurveda.json', 'siddha.json', 'unani.json'];
 
     for (const file of files) {
-      const filePath = path.join(__dirname, 'json_data', file);
+      const filePath = path.join(__dirname, '..', 'json_data', file);
       const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       const collectionName = file.replace('.json', '');
       //@ts-ignore
