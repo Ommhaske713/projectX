@@ -225,7 +225,6 @@ const UserSchema = new Schema<IUser>({
   }
 });
 
-// Index add kelet
 UserSchema.index({ role: 1, isActive: 1 });
 UserSchema.index({ 'patientInfo.medicalRecordNumber': 1 });
 UserSchema.index({ 'doctorInfo.medicalLicenseNumber': 1 });
