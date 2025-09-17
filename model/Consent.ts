@@ -144,5 +144,5 @@ ConsentSchema.statics.hasValidConsent = function(patientId: mongoose.Types.Objec
   });
 };
 
-export const Consent = mongoose.model<IConsent>('Consent', ConsentSchema);
+export const Consent = mongoose.models.Consent || mongoose.model<IConsent>('Consent', ConsentSchema);
 export type { IConsent };

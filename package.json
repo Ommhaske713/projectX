@@ -7,11 +7,19 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "seed": "ts-node config/seed.ts"
+    "seed": "ts-node config/seed.ts",
+    "check-db": "ts-node scripts/check-db.ts",
+    "test-email": "ts-node scripts/test-email.ts",
+    "test-validation": "node scripts/test-validation.js"
   },
   "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/nodemailer": "^7.0.1",
+    "bcryptjs": "^3.0.2",
     "dotenv": "^17.2.2",
     "mongoose": "^8.18.1",
+    "next-auth": "^4.24.11",
+    "nodemailer": "^6.10.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "zod": "^4.1.8"

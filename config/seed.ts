@@ -14,19 +14,31 @@ async function seedDatabase() {
     await mongoose.connect(uri);
     console.log('Connected to MongoDB');
 
+    const db = mongoose.connection.db;
+    if (!db) throw new Error('Database connection not established');
+    
+    const ayurvedaCollection = db.collection('ayurveda');
+    const existingCount = await ayurvedaCollection.countDocuments();
+    
+    if (existingCount > 0) {
+      console.log('🚫 Database already seeded! Found', existingCount, 'Ayurveda records.');
+      console.log('💡 To re-seed, first clear the collections or use --force flag');
+      return;
+    }
+
+    console.log('🌱 Starting database seeding...');
     const files = ['ayurveda.json', 'siddha.json', 'unani.json'];
 
     for (const file of files) {
       const filePath = path.join(__dirname, '..', 'json_data', file);
       const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       const collectionName = file.replace('.json', '');
-      //@ts-ignore
-      const collection = mongoose.connection.db.collection(collectionName);
+      const collection = db.collection(collectionName);
       await collection.insertMany(data);
-      console.log(`Seeded ${data.length} documents into ${collectionName}`);
+      console.log(`✅ Seeded ${data.length} documents into ${collectionName}`);
     }
 
-    console.log('All data seeded successfully');
+    console.log('🎉 All traditional medicine data seeded successfully!');
   } catch (error) {
     console.error('Error seeding database:', error);
   } finally {

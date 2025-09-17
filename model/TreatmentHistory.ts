@@ -108,5 +108,5 @@ TreatmentHistorySchema.index({ doctorId: 1, treatmentDate: -1 });
 TreatmentHistorySchema.index({ 'traditionalMedicine.system': 1 });
 TreatmentHistorySchema.index({ 'traditionalMedicine.icdTm2Code': 1 });
 
-export const TreatmentHistory = mongoose.model<ITreatmentHistory>('TreatmentHistory', TreatmentHistorySchema);
+export const TreatmentHistory = mongoose.models.TreatmentHistory || mongoose.model<ITreatmentHistory>('TreatmentHistory', TreatmentHistorySchema);
 export type { ITreatmentHistory };

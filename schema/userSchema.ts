@@ -23,7 +23,7 @@ export const AddressSchema = z.object({
 export const EmergencyContactSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   relationship: z.string().min(1, 'Relationship is required'),
-  phoneNumber: z.string().regex(/^[6-9]\d{9}$/, 'Invalid Indian phone number')
+  phoneNumber: z.string().regex(/^[5-9]\d{9}$/, 'Invalid phone number - must be 10 digits starting with 5-9')
 });
 
 export const PatientInfoSchema = z.object({
@@ -39,7 +39,7 @@ export const TraditionalMedicineCertificationSchema = z.object({
   system: TraditionalMedicineSystemSchema,
   certificationBody: z.string().min(1, 'Certification body is required'),
   certificationNumber: z.string().min(1, 'Certification number is required'),
-  validUntil: z.date().refine(date => date > new Date(), 'Certification must be valid')
+  validUntil: z.string().transform((str) => new Date(str)).refine(date => date > new Date(), 'Certification must be valid')
 });
 
 export const DoctorInfoSchema = z.object({
@@ -66,9 +66,9 @@ export const BaseUserSchema = z.object({
 
   firstName: z.string().min(1, 'First name is required').trim(),
   lastName: z.string().min(1, 'Last name is required').trim(),
-  dateOfBirth: z.date().optional(),
+  dateOfBirth: z.string().transform((str) => str ? new Date(str) : undefined).optional(),
   gender: GenderSchema.optional(),
-  phoneNumber: z.string().regex(/^[6-9]\d{9}$/, 'Invalid Indian phone number').optional(),
+  phoneNumber: z.string().regex(/^[5-9]\d{9}$/, 'Invalid phone number - must be 10 digits starting with 5-9').optional(),
   address: AddressSchema.optional(),
 
   aadhaarLastFour: z.string().regex(/^[0-9]{4}$/, 'Last four digits should be 4 digits').optional(),
@@ -76,10 +76,10 @@ export const BaseUserSchema = z.object({
 
   isActive: z.boolean().default(true),
   isVerified: z.boolean().default(false),
-  lastLogin: z.date().optional()
+  lastLogin: z.string().transform((str) => str ? new Date(str) : undefined).optional()
 });
 
-export const CreateUserSchema = BaseUserSchema.extend({
+export const CreateUserSchema = BaseUserSchema.omit({ userId: true }).extend({
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
 

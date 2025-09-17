@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { TraditionalMedicineSystemSchema } from './userSchema';
 
+
 export const TreatmentHistorySchema = z.object({
   patientId: z.string().min(1, 'Patient ID is required'),
   doctorId: z.string().optional(),

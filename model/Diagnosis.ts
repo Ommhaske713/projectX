@@ -101,8 +101,7 @@ const DiagnosisSchema = new Schema<IDiagnosis>({
   status: {
     type: String,
     enum: ['active', 'resolved', 'chronic', 'in_remission'],
-    default: 'active',
-    index: true
+    default: 'active'
   },
   notes: String
 }, {
@@ -116,5 +115,5 @@ DiagnosisSchema.index({ icdTm2Code: 1 });
 DiagnosisSchema.index({ namasteCode: 1 });
 DiagnosisSchema.index({ status: 1 });
 
-export const Diagnosis = mongoose.model<IDiagnosis>('Diagnosis', DiagnosisSchema);
+export const Diagnosis = mongoose.models.Diagnosis || mongoose.model<IDiagnosis>('Diagnosis', DiagnosisSchema);
 export type { IDiagnosis };

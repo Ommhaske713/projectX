@@ -2,11 +2,13 @@ export { User, UserRole, TraditionalMedicineSystem } from './User';
 export { TreatmentHistory } from './TreatmentHistory';
 export { Diagnosis } from './Diagnosis';
 export { Consent } from './Consent';
+export { OTP } from './OTP';
 
 export type { IUser } from './User';
 export type { ITreatmentHistory } from './TreatmentHistory';
 export type { IDiagnosis } from './Diagnosis';
 export type { IConsent } from './Consent';
+export type { IOTP } from './OTP';
 
 import { User } from './User';
 import { TreatmentHistory } from './TreatmentHistory';

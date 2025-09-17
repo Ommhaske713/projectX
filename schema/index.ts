@@ -2,7 +2,6 @@ export * from './userSchema';
 export * from './medicalSchema';
 import { z } from 'zod';
 
-
 export const ObjectIdSchema = z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid ObjectId format');
 export const PaginationSchema = z.object({
   page: z.number().positive().default(1),

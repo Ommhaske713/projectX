@@ -281,5 +281,5 @@ UserSchema.statics.findDoctorsBySpecialization = function(specialization: string
   });
 };
 
-export const User = mongoose.model<IUser>('User', UserSchema);
+export const User = mongoose.models.User || mongoose.model<IUser>('User', UserSchema);
 export type { IUser };
